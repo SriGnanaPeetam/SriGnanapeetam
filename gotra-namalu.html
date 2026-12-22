@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7A1F2B">
+<meta name="robots" content="noindex">
+<title>Gotra namalu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#7A1F2B; --cream:#F6D9B5;
+    --ink:#1F1A17; --muted:#5B4A3A; --faint:#8A7A6A;
+    --line:#E6DACB; --line-soft:#EEE4D8; --sand:#F6EFE6;
+    --green:#2F6B3A; --green-bg:#E4F1E6; --green-ink:#1F4D28; --green-row:#F3FAF4;
+    --orange:#B5541A; --orange-bg:#FFF4EA; --orange-ink:#7A3410;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#EFE7DC;color:var(--ink);font-family:Inter,'Noto Sans Telugu',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+  button,input{font:inherit;color:inherit}
+  .te{font-family:'Noto Sans Telugu',Inter,sans-serif}
+  .app{max-width:520px;margin:0 auto;height:100dvh;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.08)}
+
+  /* header */
+  .top{background:var(--maroon);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;flex-direction:column;gap:8px;flex:none}
+  .top[hidden]{display:none}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .brand{font-size:18px;font-weight:700}
+  .hbtn{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--cream);text-transform:uppercase}
+  .gotra{margin:0;font-size:30px;line-height:1.25;font-weight:700}
+  .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+  .bar i{display:block;height:6px;background:#fff;width:0}
+  .meta{font-size:13px;color:var(--cream)}
+  .status{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--cream);min-height:18px}
+  .status button{background:none;border:0;color:#fff;text-decoration:underline;font-size:12px;padding:4px 0;cursor:pointer}
+  .badge{background:#fff;color:var(--maroon);border-radius:999px;padding:2px 8px;font-weight:800;font-size:11px;letter-spacing:.02em}
+
+  main{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+  .pane{display:none}
+  .pane.on{display:block}
+
+  /* reading */
+  .person{width:100%;min-height:72px;display:flex;align-items:center;gap:14px;padding:10px 20px;border:0;border-bottom:1px solid var(--line-soft);background:#fff;text-align:left}
+  .admin .person{cursor:pointer}
+  .person:disabled{opacity:1;cursor:default}
+  .person .box{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid #C9B9A6;background:#fff}
+  .person .box svg{visibility:hidden}
+  .person .txt{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .person .nm{font-size:22px;font-weight:600;line-height:1.3}
+  .person .st{font-size:16px;color:var(--muted)}
+  .person .tag{align-self:flex-start;font-family:Inter,sans-serif;font-size:11px;font-weight:700;color:var(--orange-ink);background:var(--orange-bg);border-radius:999px;padding:3px 8px}
+  .person.on{background:var(--green-row)}
+  .person.on .nm{color:var(--muted)}
+  .person.on .box{background:var(--green);border-color:var(--green)}
+  .person.on .box svg{visibility:visible}
+  .missing{padding:12px 20px 12px 66px;font-size:14px;color:var(--faint);border-bottom:1px solid var(--line-soft)}
+  .hint{font-size:13px;color:var(--muted);padding:12px 20px 20px}
+
+  .foot{flex:none;display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+  .foot[hidden]{display:none}
+  .btn{min-height:56px;border-radius:14px;border:1px solid #C9B9A6;background:#fff;font-size:16px;font-weight:600;cursor:pointer}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.go{border:0;background:var(--maroon);color:#fff;font-weight:700}
+
+  /* all families */
+  .list{padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--sand);min-height:100%}
+  .sum{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .count{font-size:30px;font-weight:800;line-height:1}
+  .count small{font-size:16px;color:var(--muted);font-weight:700}
+  .sub{font-size:14px;color:var(--muted);line-height:1.4}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .card label{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+  .card input{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+  .small{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #C9B9A6;background:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .small.warn{border-color:var(--orange);background:var(--orange);color:#fff}
+  .small.go{border-color:var(--maroon);background:var(--maroon);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fam{min-height:60px;border-radius:12px;padding:8px 12px;text-align:left;cursor:pointer;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:2px}
+  .fam b{font-size:13px;display:flex;justify-content:space-between;gap:6px}
+  .fam b em{font-style:normal;font-weight:600;color:var(--muted)}
+  .fam span{font-size:16px;font-weight:600}
+  .fam.part{border-color:var(--orange);background:var(--orange-bg)}
+  .fam.done{border-color:var(--green);background:var(--green-bg);color:var(--green-ink)}
+  .fam.done b em{color:var(--green-ink)}
+  .fam.cur{box-shadow:0 0 0 2px var(--maroon)}
+
+  /* gate */
+  .gate{height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px 20px 40px;text-align:center}
+  .gate h2{font-size:26px;margin:0}
+  .gate p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+  .pin{font-size:28px;font-weight:800;letter-spacing:.35em;text-align:center;padding:12px;border:2px solid var(--line);border-radius:14px;width:100%;max-width:260px;margin:0 auto}
+  .pin:focus{outline:none;border-color:var(--maroon)}
+  .primary{min-height:52px;border:0;border-radius:14px;background:var(--maroon);color:#fff;font-size:17px;font-weight:700;width:100%;max-width:260px;margin:0 auto;cursor:pointer}
+  .primary:disabled{opacity:.6}
+  .err{color:var(--orange-ink);font-size:14px;font-weight:600;min-height:20px}
+  .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 14px;border-radius:10px;max-width:90vw;display:none;z-index:5}
+  .toast.on{display:block}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top" id="top" hidden>
+    <div class="row">
+      <span class="brand te">గోత్ర నామాలు</span>
+      <button type="button" class="hbtn" id="view-btn">All families</button>
+    </div>
+    <div id="head-read">
+      <div class="eyebrow" id="fam-of"></div>
+      <h1 class="gotra te" id="gotra"></h1>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta" id="meta"></div>
+    <div class="status" id="status"></div>
+  </header>
+
+  <main id="main">
+    <section class="gate" id="gate">
+      <h2 class="te">గోత్ర నామాలు</h2>
+      <p>Sri Gnana Peetam homam list. Enter the PIN Sai shared with you.</p>
+      <form id="pin-form" autocomplete="off">
+        <input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN" autocomplete="off">
+      </form>
+      <button class="primary" id="pin-go" type="button">Open</button>
+      <div class="err" id="gate-err" role="alert"></div>
+      <p>Reading PIN: see the list and the ticks. Editing PIN: tick names as they are read.</p>
+    </section>
+    <section class="pane" id="pane-read"></section>
+    <section class="pane" id="pane-all"></section>
+  </main>
+
+  <footer class="foot" id="foot" hidden>
+    <button type="button" class="btn" id="back">Back</button>
+    <button type="button" class="btn go" id="next">Next</button>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   Gotra namalu for homam: one family per screen, tick names as read.
+
+   ONE WAY IN: a PIN. The page posts it to the Sheet's own Apps Script
+   (GotraAppScript.gs). The reading PIN opens it view only. The editing
+   PIN (ADMIN_PIN) ticks names and families, names the homam and starts a
+   new homam (clears every tick); the script makes the change in the
+   Sheet. Both PINs live only in that script's properties.
+
+   Nothing about the people is in this file. The last list a phone saw is
+   kept on that phone (so it still shows on a weak signal) until Lock.
+═══════════════════════════════════════════════════════════════════ */
+const SCRIPT_URL = '';   // Apps Script web app URL, see GotraAppScript.gs
+const POLL_MS = 30000;
+const KEY_PIN = 'gotra.pin', KEY_DATA = 'gotra.data', KEY_IDX = 'gotra.idx';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch {} },
+  del(k){ try { localStorage.removeItem(k); } catch {} },
+};
+const TICK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+
+let mode = null;          // 'admin' | 'viewer' | null
+let D = null;             // { fams, label, cleared }
+let fetchedAt = null, stale = false;
+let view = 'read', idx = Number(store.get(KEY_IDX)) || 0;
+let busy = 0, gen = 0, armReset = 0, pollTimer = null;
+
+/* ── parsing: rows of display strings, row 1 is the header ── */
+const truthy = v => String(v).trim().toUpperCase() === 'TRUE';
+function parse(raw){
+  const rows = raw.Names || [];
+  const fams = []; let cur = null;
+  for (let i = 1; i < rows.length; i++){
+    const r = (rows[i] || []).map(x => String(x == null ? '' : x).trim());
+    const [n, g, star, rashi, name, status, read] = [r[0]||'', r[1]||'', r[2]||'', r[3]||'', r[4]||'', r[5]||'', r[6]||''];
+    if (!n && !g && !star && !rashi && !name && !status) continue;
+    if (n || !cur) { cur = { n: n || String(fams.length + 1), g, people: [] }; fams.push(cur); }
+    else if (g && !cur.g) cur.g = g;
+    cur.people.push({ row: i + 1, star, rashi, name, status, read: !!name && truthy(read) });
+  }
+  const h = raw.Homam || [];
+  return { fams, label: ((h[0] || [])[1] || '').trim(), cleared: ((h[1] || [])[1] || '').trim() };
+}
+const named = f => f.people.filter(p => p.name);
+const famDone = f => named(f).length > 0 && named(f).every(p => p.read);
+const famRead = f => named(f).filter(p => p.read).length;
+
+/* ── talking to the Sheet's script ── */
+async function api(body){
+  if (!SCRIPT_URL) throw new Error('noscript');
+  const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(body) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || 'server');
+  return j;
+}
+async function load(pin){
+  const j = await api({ pin, action: 'data' });
+  return { raw: j.data, role: j.role === 'admin' ? 'admin' : 'viewer' };
+}
+function keep(raw, role){
+  mode = role; D = parse(raw); fetchedAt = new Date(); stale = false;
+  store.set(KEY_DATA, JSON.stringify({ raw, role, at: fetchedAt.toISOString() }));
+}
+async function refresh(quiet){
+  if (busy) return;               // never overwrite a tap that is still saving
+  const g = gen;
+  try {
+    const { raw, role } = await load(store.get(KEY_PIN));
+    if (g !== gen || busy) return;  // a tap landed while this read was out: keep the tap
+    if (quiet && document.activeElement && document.activeElement.id === 'homam-name') return;
+    keep(raw, role); render();
+  } catch (e) {
+    const m = e.message;
+    if (m === 'pin' || m === 'locked') { lock(m === 'locked' ? 'Too many wrong tries. Wait 15 minutes and try again.' : 'The PIN has changed. Ask Sai for the new one.'); return; }
+    stale = true; renderStatus();
+    if (!quiet) toast('Could not refresh. Showing what this phone last saw.');
+  }
+}
+
+/* ── gate ── */
+function showGate(msg){
+  mode = null; D = null;
+  $('gate').style.display = 'flex';
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
+  $('top').hidden = true; $('foot').hidden = true;
+  $('gate-err').textContent = msg || '';
+  stopPoll();
+}
+function hideGate(){ $('gate').style.display = 'none'; $('top').hidden = false; }
+async function tryPin(){
+  const pin = $('pin').value.trim();
+  if (!/^\d{4,8}$/.test(pin)) { $('gate-err').textContent = 'Enter the 4 to 8 digit PIN.'; return; }
+  if (!SCRIPT_URL) { $('gate-err').textContent = 'This page is not switched on yet.'; return; }
+  $('pin-go').disabled = true; $('gate-err').textContent = 'Checking…';
+  try {
+    const { raw, role } = await load(pin);
+    store.set(KEY_PIN, pin); keep(raw, role);
+    $('pin').value = ''; hideGate(); render(); startPoll();
+    if (role === 'admin') toast('Editing PIN. Taps now tick names in the sheet.');
+  } catch (e) {
+    const m = e.message;
+    $('gate-err').textContent = m === 'pin' ? 'That PIN is not right.' : m === 'locked' ? 'Too many wrong tries. Wait 15 minutes and try again.'
+      : m === 'nopin' ? 'This page is not switched on yet.' : 'Could not reach the sheet. Check your signal and try again.';
+  } finally { $('pin-go').disabled = false; }
+}
+function lock(msg){ store.del(KEY_PIN); store.del(KEY_DATA); showGate(msg); }
+
+/* ── editing (only with the editing PIN; the script checks it again) ── */
+const SAVE_ERR = { pin: 'The editing PIN has changed. Tap Lock and open again.', locked: 'Too many wrong tries. Wait 15 minutes.', busy: 'The sheet is busy. Try again.' };
+async function saving(apply, undo, req){
+  apply(); gen++; render(); busy++;
+  try { await api(Object.assign({ pin: store.get(KEY_PIN) }, req)); }
+  catch (e) { undo(); render(); toast(SAVE_ERR[e.message] || 'Could not save. Check your signal and try again.'); }
+  finally { busy--; }
+}
+function togglePerson(p){
+  if (mode !== 'admin') return;
+  const was = p.read;
+  saving(() => p.read = !was, () => p.read = was, { action: 'tick', row: p.row, value: !was });
+}
+function markFamily(f){
+  const open = named(f).filter(p => !p.read);
+  if (mode !== 'admin' || !open.length) return;
+  saving(() => open.forEach(p => p.read = true), () => open.forEach(p => p.read = false),
+    { action: 'family', rows: open.map(p => p.row), value: true });
+}
+function newHomam(){
+  if (mode !== 'admin') return;
+  if (Date.now() > armReset) { armReset = Date.now() + 4000; render(); setTimeout(render, 4100); return; }
+  armReset = 0;
+  const label = ($('homam-name') && $('homam-name').value.trim()) || '';
+  const before = D.fams.map(f => f.people.map(p => p.read)), was = D.label;
+  saving(() => { D.fams.forEach(f => f.people.forEach(p => p.read = false)); D.label = label; },
+         () => { D.fams.forEach((f, i) => f.people.forEach((p, j) => p.read = before[i][j])); D.label = was; },
+         { action: 'reset', value: label });
+  setIdx(0); view = 'read'; render();
+}
+function renameHomam(v){
+  if (mode !== 'admin' || v === D.label) return;
+  const was = D.label;
+  saving(() => D.label = v, () => D.label = was, { action: 'rename', value: v });
+}
+
+/* ── moving ── */
+function setIdx(i){ idx = Math.max(0, Math.min(i, D.fams.length - 1)); store.set(KEY_IDX, String(idx)); }
+function firstOpen(){ const i = D.fams.findIndex(f => !famDone(f) && named(f).length); return i < 0 ? 0 : i; }
+function next(){
+  const f = D.fams[idx];
+  if (mode === 'admin') markFamily(f);
+  if (idx >= D.fams.length - 1) { view = 'all'; render(); $('main').scrollTop = 0; return; }
+  setIdx(idx + 1); render(); $('main').scrollTop = 0;
+}
+function back(){ if (idx > 0) { setIdx(idx - 1); render(); $('main').scrollTop = 0; } }
+
+/* ── rendering ── */
+function render(){
+  if (!D) return;
+  if (!D.fams.length) { $('pane-read').innerHTML = '<div class="hint">The sheet has no names yet.</div>'; }
+  if (idx >= D.fams.length) setIdx(0);
+  $('app').classList.toggle('admin', mode === 'admin');
+  const total = D.fams.reduce((n, f) => n + named(f).length, 0);
+  const done = D.fams.reduce((n, f) => n + famRead(f), 0);
+  const famsDone = D.fams.filter(famDone).length;
+  $('bar').style.width = (total ? Math.round(done * 100 / total) : 0) + '%';
+  $('meta').textContent = `${famsDone} of ${D.fams.length} families read · ${done} of ${total} names` + (D.label ? ` · ${D.label}` : '');
+  $('view-btn').textContent = view === 'read' ? 'All families' : 'Back to reading';
+  $('head-read').hidden = view !== 'read';
+  $('foot').hidden = view !== 'read' || !D.fams.length;
+  $('pane-read').classList.toggle('on', view === 'read');
+  $('pane-all').classList.toggle('on', view === 'all');
+  if (view === 'read') renderRead(); else renderAll(total, done, famsDone);
+  renderStatus();
+}
+
+function renderRead(){
+  const f = D.fams[idx]; if (!f) return;
+  $('fam-of').textContent = `Family ${f.n} of ${D.fams.length}`;
+  $('gotra').textContent = f.g ? `${f.g} గోత్రం` : 'గోత్రం';
+  const dis = mode === 'admin' ? '' : ' disabled';
+  $('pane-read').innerHTML = f.people.map((p, i) => p.name
+    ? `<button type="button" class="person${p.read ? ' on' : ''}" data-p="${i}"${dis} aria-pressed="${p.read}">
+        <span class="box" aria-hidden="true">${TICK}</span>
+        <span class="txt te"><span class="nm">${esc(p.name)}</span>${(p.star || p.rashi) ? `<span class="st">${esc([p.star, p.rashi].filter(Boolean).join(' · '))}</span>` : ''}
+        ${/to be verified/i.test(p.status) ? '<span class="tag">To be verified</span>' : ''}</span>
+      </button>`
+    : `<div class="missing">${esc(p.status || 'No name')}</div>`).join('')
+    + `<div class="hint">${mode === 'admin' ? 'Tap a name to tick it. Family read, next ticks the rest of this family and moves on.' : 'View only. Ticks show as the reader marks them.'}</div>`;
+  const last = idx >= D.fams.length - 1;
+  $('back').disabled = idx === 0;
+  $('next').textContent = mode === 'admin' ? (last ? 'Family read, finish' : 'Family read, next') : (last ? 'All families' : 'Next family');
+}
+
+function renderAll(total, done, famsDone){
+  const armed = Date.now() < armReset;
+  const admin = mode === 'admin' ? `
+    <div class="card">
+      <label>Homam name or date<input id="homam-name" value="${esc(D.label)}" placeholder="e.g. Pournami homam 13 Jan" maxlength="60"></label>
+      <div class="row">
+        <span class="sub">${D.cleared ? `Ticks last cleared ${esc(D.cleared)}` : 'Clear the ticks before each homam.'}</span>
+        <button type="button" class="small${armed ? ' warn' : ''}" id="reset">${armed ? 'Tap again to clear' : 'New homam'}</button>
+      </div>
+    </div>` : (D.label ? `<div class="sub">Homam: ${esc(D.label)}</div>` : '');
+  const tiles = D.fams.map((f, i) => {
+    const r = famRead(f), n = named(f).length, d = famDone(f);
+    const cls = (d ? ' done' : r ? ' part' : '') + (i === idx ? ' cur' : '');
+    return `<button type="button" class="fam${cls}" data-f="${i}"><b><span>${esc(f.n)}</span><em>${d ? 'read' : `${r}/${n}`}</em></b><span class="te">${esc(f.g)}</span></button>`;
+  }).join('');
+  $('pane-all').innerHTML = `<div class="list">
+    <div class="sum">
+      <div><div class="count">${done} <small>of ${total} names</small></div><div class="sub">${famsDone} of ${D.fams.length} families read</div></div>
+      <button type="button" class="small go" id="jump-open">First unread</button>
+    </div>
+    ${admin}
+    <div class="grid">${tiles}</div>
+  </div>`;
+}
+
+function ago(d){
+  if (!d) return '';
+  const s = Math.round((Date.now() - d.getTime()) / 1000);
+  if (s < 60) return 'just now';
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} min ago`;
+  return d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+}
+function renderStatus(){
+  if (!D) return;
+  const who = mode === 'admin' ? '<span class="badge">EDITING</span>' : '<span>View only</span>';
+  const when = fetchedAt ? `${stale ? 'Offline · ' : ''}Updated ${ago(fetchedAt)}` : '';
+  $('status').innerHTML = `${who}<span>${esc(when)}</span><span><button type="button" id="st-refresh">Refresh</button> · <button type="button" id="st-lock">Lock</button></span>`;
+}
+
+/* ── polling: quiet refresh while the page is on screen ── */
+function startPoll(){ stopPoll(); pollTimer = setInterval(() => { if (!document.hidden) refresh(true); }, POLL_MS); }
+function stopPoll(){ if (pollTimer) clearInterval(pollTimer); pollTimer = null; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && mode) refresh(true); });
+setInterval(() => { if (D) renderStatus(); }, 30000);
+
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 3500);
+}
+
+/* ── events ── */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !D && b.id !== 'pin-go') return;
+  if (b.dataset.p != null) { const p = D.fams[idx].people[+b.dataset.p]; if (p) togglePerson(p); return; }
+  if (b.dataset.f != null) { setIdx(+b.dataset.f); view = 'read'; render(); $('main').scrollTop = 0; return; }
+  switch (b.id) {
+    case 'pin-go': tryPin(); break;
+    case 'view-btn': view = view === 'read' ? 'all' : 'read'; render(); $('main').scrollTop = 0; break;
+    case 'next': next(); break;
+    case 'back': back(); break;
+    case 'jump-open': setIdx(firstOpen()); view = 'read'; render(); $('main').scrollTop = 0; break;
+    case 'reset': newHomam(); break;
+    case 'st-refresh': refresh(false).then(() => { if (!stale) toast('Up to date.'); }); break;
+    case 'st-lock': lock(); break;
+  }
+});
+$('pin-form').addEventListener('submit', e => { e.preventDefault(); tryPin(); });
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tryPin(); } });
+document.addEventListener('change', e => { if (e.target.id === 'homam-name') renameHomam(e.target.value.trim()); });
+document.addEventListener('keydown', e => { if (e.target.id === 'homam-name' && e.key === 'Enter') e.target.blur(); });
+
+/* ── start ── */
+function resume(){
+  try {
+    const saved = JSON.parse(store.get(KEY_DATA) || 'null');
+    if (saved && saved.raw) { mode = saved.role === 'admin' ? 'admin' : 'viewer'; D = parse(saved.raw); fetchedAt = new Date(saved.at); stale = true; hideGate(); render(); }
+  } catch {}
+  refresh(true).then(() => { if (!D) showGate(); else startPoll(); });
+}
+if (store.get(KEY_PIN)) resume(); else showGate();
+</script>
+</body>
+</html>
