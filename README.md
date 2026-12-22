@@ -6,7 +6,6 @@ Small pages for Sri Gnana Peetam, served by GitHub Pages from this repo.
 |---|---|
 | `index.html` | Home: a list of the pages |
 | `puri-trip.html` | Puri yatra, 23 to 26 Jan 2027: the day's places, roll call and people |
-| `gotra-namalu.html` | Gotra namalu for homam: one family per screen, tick names as they are read |
 
 ## Puri yatra: one private Sheet behind a PIN
 
@@ -21,15 +20,6 @@ counts are kept in this repo.
 
 Setup steps are at the top of `PuriTripAppScript.gs`. Once the script is
 deployed as a web app, put its URL in `SCRIPT_URL` in `puri-trip.html`.
-
-## Gotra namalu: the same private Sheet and PIN setup
-
-The names, stars and ticks live in the private "SGP Gotra namalu" Sheet
-(tabs `Names` and `Homam`). Its own Apps Script (`GotraAppScript.gs`)
-is the only way in: the reading PIN shows the list and ticks, the editing
-PIN ticks names, ticks a whole family and starts a new homam, which clears
-every tick. Setup steps are at the top of `GotraAppScript.gs`; put the web
-app URL in `SCRIPT_URL` in `gotra-namalu.html`.
 
 ## Adding a page
 
