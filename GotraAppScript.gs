@@ -1,8 +1,10 @@
 /**
  * Sri Gnana Peetam — Gotra namalu for homam, the Sheet's own API behind PINs
  * ==========================================================================
- * Paste this into the Apps Script of the private "SGP Gotra namalu" Sheet
- * (in the Sheet: Extensions ▸ Apps Script). It serves gotra-namalu.html.
+ * Lives in its own Apps Script project "SGP Gotra namalu" (scsgpes) and
+ * opens the private "SGP Gotra namalu" Sheet by SHEET_ID below. (The
+ * Sheet's Extensions ▸ Apps Script fails with several Google accounts
+ * signed in.) It serves gotra-namalu.html.
  *
  *   PIN        the reading PIN: read only, sees the ticks.
  *   ADMIN_PIN  the editing PIN: tick names, tick a whole family,
@@ -21,7 +23,8 @@
  *   Homam  B1 the homam's name or date, B2 when the ticks were last cleared.
  *
  * ONE-TIME SETUP
- *   1. Extensions ▸ Apps Script, replace the code with this file, Save.
+ *   1. script.google.com ▸ New project, replace the code with this file,
+ *      set SHEET_ID, Save.
  *   2. Project Settings (gear) ▸ Script Properties ▸ add two properties:
  *        PIN        the reading PIN (4 to 8 digits)
  *        ADMIN_PIN  a different 4 to 8 digit PIN, for ticking
@@ -42,6 +45,14 @@
  *   {pin, action:'rename', value}          → Homam!B1 (60 characters at most)                    editing PIN only
  *   wrong PIN → { ok:false, error:'pin' }   too many tries → { ok:false, error:'locked' }
  */
+
+// The SGP Gotra namalu spreadsheet. Leave empty when this script is bound to the sheet.
+const SHEET_ID = '1nFwD7eGPPBWfXswpvDxFZQ3I4KTrCTKUZkOrXOQBBQE';
+
+function openSheet_() {
+  return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 const NAMES_RANGE = 'A1:G800';
 const HOMAM_RANGE = 'A1:B2';
 const FIRST = 2, LAST = 800;   // Names rows the page may tick
@@ -93,7 +104,7 @@ function readAll(cache, role) {
   let out;
   if (hit) out = JSON.parse(hit);
   else {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = openSheet_();
     const names = ss.getSheetByName('Names');
     const homam = ss.getSheetByName('Homam');
     out = {
@@ -121,7 +132,7 @@ function edit(body, action, cache) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return { ok: false, error: 'busy' };
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = openSheet_();
     const names = ss.getSheetByName('Names');
     const homam = ss.getSheetByName('Homam');
     const value = body.value === true;
